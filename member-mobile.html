@@ -61,15 +61,15 @@ button,input,textarea,select{font-family:inherit}
 .fileico.sm b{font-size:6.5px}
 .wig{transition:translate .5s var(--spring)}
 .wig:active{translate:0 2px;scale:.98}
-.wig:hover{animation:wiggle .7s ease-out}
 .carousel{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 16px;padding:2px 16px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .carousel::-webkit-scrollbar{display:none;width:0;height:0}
 .pc{scroll-snap-align:start;flex:0 0 236px}
-.tabpill{position:absolute;top:6px;left:6px;height:52px;width:calc((100% - 12px) / 4);border-radius:18px;background:#1E1A17;transition:transform .7s var(--spring)}
+.tabpill{position:absolute;top:6px;left:6px;height:52px;width:calc((100% - 12px) / 4);border-radius:18px;background:#1E1A17;transition:transform .7s var(--spring);pointer-events:none}
+.tabbar{position:absolute;left:16px;right:16px;bottom:14px;height:64px;border-radius:24px;z-index:50;display:flex;padding:6px;box-sizing:border-box;box-shadow:0 8px 28px rgba(30,26,23,.18)}
 .sscrim{position:absolute;inset:0;z-index:30;background:rgba(30,26,23,.38);opacity:0;pointer-events:none;transition:opacity .4s}
 .sscrim.on{opacity:1;pointer-events:auto}
-.sheet{position:absolute;left:8px;right:8px;bottom:8px;z-index:31;background:#FFFDF9;border-radius:30px;box-shadow:0 -10px 50px rgba(30,26,23,.3);transform:translateY(calc(100% + 40px));transition:transform .8s var(--spring);max-height:92%;overflow:hidden;display:flex;flex-direction:column}
-.sheet.on{transform:none}
+.sheet{position:absolute;left:8px;right:8px;bottom:8px;z-index:31;background:#FFFDF9;border-radius:30px;box-shadow:0 -10px 50px rgba(30,26,23,.3);transform:translateY(calc(100% + 40px));transition:transform .8s var(--spring);max-height:92%;overflow:hidden;display:flex;flex-direction:column;pointer-events:none}
+.sheet.on{transform:none;pointer-events:auto}
 .sheet-handle{flex-shrink:0;display:flex;justify-content:center;padding-top:10px}
 .sheet-scroll{flex:1 1 auto;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 .sheet-scroll:has(> .form-shell){overflow:hidden;display:flex;flex-direction:column}
@@ -173,8 +173,8 @@ button,input,textarea,select{font-family:inherit}
 .face.rear{transform:rotateY(180deg)}
 .qr{display:grid;grid-template-columns:repeat(21,1fr);width:180px;height:180px;background:#FFFFFF;padding:10px;border-radius:14px;box-sizing:content-box}
 .qr span{display:block}
-.toast{position:absolute;left:16px;right:16px;bottom:96px;z-index:40;transform:translateY(160%);opacity:0;transition:transform .6s var(--spring),opacity .3s}
-.toast.show{transform:none;opacity:1}
+.toast{position:absolute;left:16px;right:16px;bottom:96px;z-index:40;transform:translateY(160%);opacity:0;visibility:hidden;pointer-events:none;transition:transform .6s var(--spring),opacity .3s,visibility .3s}
+.toast.show{transform:none;opacity:1;visibility:visible}
 .acctmenu{position:absolute;right:0;top:52px;width:280px;z-index:45;border-radius:18px;padding:8px;transform-origin:top right;scale:.85;opacity:0;pointer-events:none;transition:scale .55s var(--spring),opacity .25s;background:#FFFDF9;border:1px solid #E3D9C9;box-shadow:0 20px 50px rgba(30,26,23,.28)}
 .acctmenu.on{scale:1;opacity:1;pointer-events:auto}
 .otp{display:flex;gap:6px;justify-content:space-between}
@@ -962,10 +962,10 @@ body{margin:0;background:#1A1714!important;display:flex;align-items:center;justi
   </div>
 
   <sc-if value="{{ introDone }}" hint-placeholder-val="{{ false }}">
-    <nav aria-label="Member portal" class="glass up s4" style="position: absolute; left: 16px; right: 16px; bottom: 14px; height: 64px; border-radius: 24px; z-index: 10; display: flex; padding: 6px; box-sizing: border-box; box-shadow: 0 8px 28px rgba(30,26,23,.18)">
-      <span class="tabpill" style="transform: translateX({{ tabX }}%)"></span>
+    <nav aria-label="Member portal" class="glass up s4 tabbar">
+      <span class="tabpill" style="transform: translateX({{ tabX }}%)" aria-hidden="true"></span>
       <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="4">
-        <button onClick="{{ t.pick }}" aria-current="{{ t.cur }}" style="position: relative; z-index: 1; flex: 1; height: 52px; border: 0; background: transparent; color: {{ t.fg }}; font-size: 13px; font-weight: 700; cursor: pointer; transition: color .35s">{{ t.label }}</button>
+        <button onClick="{{ t.pick }}" aria-current="{{ t.cur }}" style="position: relative; z-index: 1; flex: 1; height: 52px; border: 0; background: transparent; color: {{ t.fg }}; font-size: 13px; font-weight: 700; cursor: pointer; transition: color .35s; pointer-events: auto">{{ t.label }}</button>
       </sc-for>
     </nav>
   </sc-if>

@@ -59,14 +59,15 @@ button,input,textarea{font-family:inherit}
 .up{animation:up 1.5s var(--soft) both}
 .s0{animation-delay:.5s}.s1{animation-delay:.68s}.s2{animation-delay:.86s}.s3{animation-delay:1.04s}.s4{animation-delay:1.22s}.s5{animation-delay:1.4s}.s6{animation-delay:1.58s}.s7{animation-delay:1.76s}
 .seal.wait{opacity:0}
-.page.pre .up{animation:none;opacity:0}
-.page.pre .view{animation:none}
+.page.pre{pointer-events:none}
+.page.pre .up{animation:none!important;opacity:0!important;visibility:hidden}
+.page.pre .view{animation:none!important;opacity:0!important;visibility:hidden}
 .flyseal{position:fixed;z-index:61;left:50%;top:41%;width:230px;height:230px;transform:translate(-50%,-50%);transition:left 1.8s var(--soft),top 1.8s var(--soft),width 1.8s var(--soft),height 1.8s var(--soft),transform 1.8s var(--soft)}
 .flyseal.fly{left:34px;top:24px;width:48px;height:48px;transform:translate(0,0)}
 .flyseal img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 12px 30px rgba(30,26,23,.35));animation:pop 1.4s var(--soft) both,breathe 3.2s 1.4s ease-in-out infinite}
 .flyseal.fly img{animation:none;filter:none}
-.loadbox{position:fixed;z-index:60;left:0;right:0;top:calc(41% + 140px);display:flex;flex-direction:column;align-items:center;gap:10px;padding:0 24px;box-sizing:border-box;transition:opacity .6s,translate .8s;animation:fade 1s .5s both}
-.loadbox.out{opacity:0;translate:0 10px}
+.loadbox{position:fixed;z-index:60;left:0;right:0;top:calc(41% + 140px);display:flex;flex-direction:column;align-items:center;gap:10px;padding:0 24px;box-sizing:border-box;transition:opacity .6s,translate .8s,visibility .6s;animation:fade 1s .5s both}
+.loadbox.out{opacity:0;translate:0 10px;visibility:hidden;pointer-events:none}
 .loadtitle{margin:0;font-family:Fraunces,Georgia,serif;font-weight:500;font-size:28px;line-height:1.2;text-align:center;color:#1E1A17;text-shadow:0 1px 12px rgba(255,236,220,.95)}
 .loadstatus{min-height:22px;font-size:14px;font-weight:600;text-align:center;color:#3B332D;text-shadow:0 1px 12px rgba(255,236,220,.9);animation:fade .45s both}
 .track{width:200px;height:4px;border-radius:2px;background:rgba(255,253,249,.55);overflow:hidden;margin-top:4px}
@@ -1447,7 +1448,7 @@ button,input,textarea{font-family:inherit}
                     <span style="font-size: 15px; line-height: 1.55; color: #3B332D">{{ ZP.desc }}</span>
                   </sc-if>
                   <sc-if value="{{ ZP.hasEnrollment }}" hint-placeholder-val="{{ false }}">
-                    <div style="display: flex; flex-direction: column; gap: 4px; padding-top: 40px; border-top: 1px solid #F0E8DC">
+                    <div style="display: flex; flex-direction: column; gap: 4px; padding-top: 24px; border-top: 1px solid #F0E8DC">
                       <span style="font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #5E5249">Enrollment period</span>
                       <span style="font-size: 15px; font-weight: 600; color: #1E1A17">{{ ZP.enrollment }}</span>
                     </div>
@@ -1510,6 +1511,9 @@ button,input,textarea{font-family:inherit}
                     </sc-if>
                     <sc-if value="{{ ZP.zSideForms }}" hint-placeholder-val="{{ true }}">
                       <div style="display: flex; flex-direction: column; gap: 10px">
+                        <sc-if value="{{ ZP.showFormsHeading }}" hint-placeholder-val="{{ false }}">
+                          <h2 style="margin: 0; font-family: Fraunces, Georgia, serif; font-size: 22px; font-weight: 500; line-height: 1.2; color: #1E1A17">Forms</h2>
+                        </sc-if>
                         <sc-for list="{{ ZP.forms }}" as="f" hint-placeholder-count="3">
                           <button onClick="{{ f.act }}" class="wig" style="display: flex; align-items: center; gap: 14px; padding: 12px 14px; border-radius: 14px; background: #FFFFFF; border: 1px solid #E8E0D4; width: 100%; text-align: left; cursor: pointer; min-height: 64px">
                             <span style="flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0">
@@ -1636,7 +1640,7 @@ button,input,textarea{font-family:inherit}
                     <span style="font-size: 15px; line-height: 1.55; color: #3B332D">{{ ZP.desc }}</span>
                   </sc-if>
                   <sc-if value="{{ ZP.hasEnrollment }}" hint-placeholder-val="{{ false }}">
-                    <div style="display: flex; flex-direction: column; gap: 4px; margin-top: 0; padding-top: 40px; border-top: 1px solid #F0E8DC">
+                    <div style="display: flex; flex-direction: column; gap: 4px; margin-top: 0; padding-top: 24px; border-top: 1px solid #F0E8DC">
                       <span style="font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #5E5249">Enrollment period</span>
                       <span style="font-size: 15px; font-weight: 600; color: #1E1A17">{{ ZP.enrollment }}</span>
                     </div>
@@ -3563,6 +3567,7 @@ class Component extends DCLogic {
         telHref: zp.phone ? ('tel:+1' + String(zp.phone).replace(/\D/g, '')) : '#',
         mailHref: zp.email ? ('mailto:' + zp.email) : '#',
         hasForms, hasDocsTab, hasSideTabs: hasDocsTab || hasWinnersTab, forms, hasSidePane, progDocs, progDocsEmpty: progDocs.length === 0,
+        showFormsHeading: hasForms && zSide === 'forms' && (zp.dept === 'Education' || zp.dept === 'Culture'),
         canUploadDocs: zps !== 'Active' && zps !== 'Applied',
         docsEmptyMsg: (zps === 'Active' || zps === 'Applied') ? 'No documents yet.' : 'No documents yet. Upload a file to get started.',
         formsGrid: hasSidePane ? 'minmax(0, 1.15fr) minmax(300px, .85fr)' : '1fr',
@@ -3620,7 +3625,7 @@ class Component extends DCLogic {
           this.openModal('apply', { aFor: zp.id, astep: 0, adir: 'stepF', aAnswer: '' });
         }
       };
-    })() : { desc: '', hasDesc: false, contact: '', facts: [], hasHistory: false, noHistory: true, history: [], ineligible: false, why: '', canApply: false, hasAppliedMark: false, guestMark: '', applyLabel: '', apply: () => {}, isHunt: false, isVet: false, isVetEvent: false, isVetService: false, isFormLayout: false, isEduCulture: false, isSocial: false, isOtherProg: true, hasTag: false, tag: '', hasDates: false, dates: '', hasDurationYear: false, durationYear: '', hasAppStatus: false, appStatus: '', asbg: '#EDE6DC', asfg: '#4E443C', hasRejectReason: false, rejectReason: '', hasDrawRestriction: false, hasAppDesc: false, appDesc: '', hasEnrollment: false, enrollment: '', hasEventWhen: false, eventWhen: '', hasEnrollStatus: false, enrollStatus: '', ebg: '#EDE6DC', efg: '#4E443C', isCanceled: false, hasCancelReason: false, cancelReason: '', hasAbout: false, aboutUrl: '#', person: '', phone: '', email: '', hasPhone: false, hasEmail: false, telHref: '#', mailHref: '#', hasForms: false, hasDocsTab: false, hasSideTabs: false, forms: [], hasSidePane: false, progDocs: [], progDocsEmpty: true, canUploadDocs: false, docsEmptyMsg: 'No documents yet.', formsGrid: '1fr', zSideForms: true, zSideDocs: false, zSideWinners: false, winners: [], hasWinnersTab: false, sideTabs: [], uploadProgDoc: () => {}, hasDetails: false, details: [], detailsEmpty: true, socialGrid: '1fr', zPService: true, zPDetails: false, socialTabs: [], dsortLabel: 'Newest first', dsortAria: '', toggleDSort: () => {}, showContactNote: false, hasOfferStrips: false, offerStrips: [], flyerSrc: '', hasHighlights: false, highlightsEmpty: true, hiNotes: '', hasHiNotes: false, hiPhotos: [], hasHiPhotos: false, hiPhotosEmpty: true, vetTabs: [], zVFlyer: true, zVDocs: false, zVHighlights: false };
+    })() : { desc: '', hasDesc: false, contact: '', facts: [], hasHistory: false, noHistory: true, history: [], ineligible: false, why: '', canApply: false, hasAppliedMark: false, guestMark: '', applyLabel: '', apply: () => {}, isHunt: false, isVet: false, isVetEvent: false, isVetService: false, isFormLayout: false, isEduCulture: false, isSocial: false, isOtherProg: true, hasTag: false, tag: '', hasDates: false, dates: '', hasDurationYear: false, durationYear: '', hasAppStatus: false, appStatus: '', asbg: '#EDE6DC', asfg: '#4E443C', hasRejectReason: false, rejectReason: '', hasDrawRestriction: false, hasAppDesc: false, appDesc: '', hasEnrollment: false, enrollment: '', hasEventWhen: false, eventWhen: '', hasEnrollStatus: false, enrollStatus: '', ebg: '#EDE6DC', efg: '#4E443C', isCanceled: false, hasCancelReason: false, cancelReason: '', hasAbout: false, aboutUrl: '#', person: '', phone: '', email: '', hasPhone: false, hasEmail: false, telHref: '#', mailHref: '#', hasForms: false, hasDocsTab: false, hasSideTabs: false, forms: [], hasSidePane: false, showFormsHeading: false, progDocs: [], progDocsEmpty: true, canUploadDocs: false, docsEmptyMsg: 'No documents yet.', formsGrid: '1fr', zSideForms: true, zSideDocs: false, zSideWinners: false, winners: [], hasWinnersTab: false, sideTabs: [], uploadProgDoc: () => {}, hasDetails: false, details: [], detailsEmpty: true, socialGrid: '1fr', zPService: true, zPDetails: false, socialTabs: [], dsortLabel: 'Newest first', dsortAria: '', toggleDSort: () => {}, showContactNote: false, hasOfferStrips: false, offerStrips: [], flyerSrc: '', hasHighlights: false, highlightsEmpty: true, hiNotes: '', hasHiNotes: false, hiPhotos: [], hasHiPhotos: false, hiPhotosEmpty: true, vetTabs: [], zVFlyer: true, zVDocs: false, zVHighlights: false };
 
     const offerMap = s.offerByProgId || {};
     const openOfferPairs = Object.keys(offerMap).map(id => ({ id, o: offerMap[id] })).filter(x => x.o && x.o.status === 'open');
@@ -4018,7 +4023,7 @@ class Component extends DCLogic {
       loadFg: ph === 'night' ? '#F4EEE4' : '#1E1A17', loadShadow: ph === 'night' ? '0 1px 12px rgba(0,0,0,.6)' : '0 1px 12px rgba(255,236,220,.95)',
       labelFg: ph === 'night' ? '#F4EEE4' : '#1E1A17', labelShadow: ph === 'night' ? '0 1px 10px rgba(0,0,0,.6)' : '0 1px 10px rgba(255,236,220,.9)',
       introOn: s.intro !== 'done', flyCls: 'flyseal' + (s.intro === 'fly' ? ' fly' : ''), loadCls: 'loadbox' + (s.intro === 'fly' ? ' out' : ''), sealCls: 'seal' + (s.intro !== 'done' ? ' wait' : ''),
-      pageCls: 'page' + (s.intro === 'load' ? ' pre' : ''), replay: () => this.startIntro(), loadStatus: s.loadStatus || 'Connecting to the Member Portal…',
+      pageCls: 'page' + (s.intro !== 'done' ? ' pre' : ''), replay: () => this.startIntro(), loadStatus: s.loadStatus || 'Connecting to the Member Portal…',
       dayPart: new Date().toLocaleDateString('en-US', { weekday: 'long' }) + ' ' + ({ night: 'night', morning: 'morning', day: s.now < 720 ? 'morning' : 'afternoon', sunset: 'evening' })[realPh],
       phaseName: PH[ph][0], phaseC: PH[ph][1], timeLabel: fmt(showMin), knobPct: (showMin / 1440 * 100).toFixed(2), tlCls: 'glass timeline' + (s.tlOn ? ' on' : ''),
       trackCls: 'tltrack' + (s.drag !== null || s.sweep !== null ? ' drag' : ''), trackDown,

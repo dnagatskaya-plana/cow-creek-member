@@ -61,7 +61,7 @@ button,input,textarea,select{font-family:inherit}
 .fileico.sm b{font-size:6.5px}
 .wig{transition:translate .5s var(--spring)}
 .wig:active{translate:0 2px;scale:.98}
-.carousel{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 16px;padding:2px 16px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.carousel{display:flex;gap:12px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding:0 16px;padding:2px 16px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;overscroll-behavior-x:contain}
 .carousel::-webkit-scrollbar{display:none;width:0;height:0}
 .pc{scroll-snap-align:start;flex:0 0 236px}
 .tabpill{position:absolute;top:6px;left:6px;height:52px;width:calc((100% - 12px) / 4);border-radius:18px;background:#1E1A17;transition:transform .7s var(--spring);pointer-events:none}
@@ -150,18 +150,18 @@ button,input,textarea,select{font-family:inherit}
 .acc .detail{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s var(--spring)}
 .acc.open .detail{grid-template-rows:1fr}
 .acc .detail>div{overflow:hidden}
-.hscroll{margin:0 -2px}
-.hscroll-track{display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:0 2px 2px;overscroll-behavior-x:contain}
+.hscroll{margin:0 -2px;min-width:0}
+.hscroll-track{display:flex;gap:8px;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:0 2px 2px;overscroll-behavior-x:contain;touch-action:pan-x pan-y}
 .hscroll-track::-webkit-scrollbar{display:none;width:0;height:0}
 .p-sticky-m{position:absolute;left:12px;right:12px;top:12px;z-index:24;pointer-events:none;opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .2s ease,transform .2s ease,visibility .2s}
 .p-sticky-m.on{opacity:1;visibility:visible;transform:none;pointer-events:auto}
 .p-sticky-m-inner{border-radius:24px;padding:8px 10px;display:flex;flex-direction:column;gap:24px;background:rgba(255,253,249,.96);border:1px solid rgba(227,217,201,.9);box-shadow:0 10px 28px rgba(30,26,23,.2);pointer-events:auto}
-.p-sticky-m-scroll{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;min-width:0;width:100%;align-items:center}
+.p-sticky-m-scroll{display:flex;gap:6px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;min-width:0;width:100%;align-items:center;touch-action:pan-x pan-y;overscroll-behavior-x:contain}
 .p-sticky-m-scroll::-webkit-scrollbar{display:none;width:0;height:0}
 .p-header-collapse{overflow:hidden;opacity:0;height:0!important;min-height:0!important;padding:0!important;margin:0!important;border:0!important;pointer-events:none}
 .p-card.is-under{filter:none;opacity:1;pointer-events:auto}
 .attn-shell{overflow:hidden}
-.attn-rail{display:flex;gap:12px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;scroll-snap-type:x mandatory;scroll-padding-left:16px;overscroll-behavior-x:contain;margin:0 -16px;padding:2px 16px 6px}
+.attn-rail{display:flex;gap:12px;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;scroll-snap-type:x mandatory;scroll-padding-left:16px;overscroll-behavior-x:contain;touch-action:pan-x pan-y;margin:0 -16px;padding:2px 16px 6px}
 .attn-rail::-webkit-scrollbar{display:none;width:0;height:0}
 .attn-card{flex:0 0 calc(100% - 40px);max-width:300px;scroll-snap-align:start;box-sizing:border-box}
 .attn-card:only-child{flex:0 0 100%;max-width:none;width:100%}
@@ -230,7 +230,7 @@ body{margin:0;background:#1A1714!important;display:flex;align-items:center;justi
     </div>
   </sc-if>
 
-  <div class="{{ bodyCls }}" ref="{{ rBodyScroll }}" onScroll="{{ onBodyScroll }}" style="position: absolute; inset: 0; bottom: 0; overflow-y: auto; padding-bottom: 110px; box-sizing: border-box">
+  <div class="{{ bodyCls }}" ref="{{ rBodyScroll }}" onScroll="{{ onBodyScroll }}" style="position: absolute; inset: 0; bottom: 0; overflow-x: hidden; overflow-y: auto; padding-bottom: 120px; box-sizing: border-box; scrollbar-width: thin">
     <div style="display: flex; justify-content: space-between; align-items: center; padding: 14px 16px 6px; position: relative; z-index: 20">
       <button onClick="{{ replay }}" aria-label="Replay opening animation" class="glass up" style="display: flex; align-items: center; gap: 10px; padding: 5px 14px 5px 5px; border-radius: 999px; border: 0; cursor: pointer; text-align: left">
         <img class="{{ sealCls }}" src="assets/seal.webp" alt="Cow Creek seal" style="width: 40px; height: 40px; object-fit: contain">
@@ -3123,7 +3123,7 @@ class Component extends DCLogic {
               fg: on ? '#FFFFFF' : '#1E1A17',
               pick: () => {
                 if (p.id === this.state.activeProfile) { this.setState({ acctOpen: false }); return; }
-                const next = { activeProfile: p.id, acctOpen: false, tab: 'Profile', ptab: 'details' };
+                const next = { activeProfile: p.id, acctOpen: false, tab: 'Home' };
                 if (p.isChild && p.age < 12 && (this.state.pdept === 'Hunting & Fishing' || this.state.pdept === 'Veteran Services')) {
                   next.pdept = 'All';
                   next.deptTab = 'programs';

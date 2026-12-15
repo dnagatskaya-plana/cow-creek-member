@@ -2327,8 +2327,8 @@ class Component extends DCLogic {
     const root = this._bodyScrollEl;
     const y = root ? root.scrollTop : 0;
     this._lastScrollY = y;
-    const atTop = y <= 2;
-    const stuck = atTop ? false : (this.state.pSticky || y > 8);
+    const vh = root ? root.clientHeight : (window.innerHeight || 800);
+    const stuck = y > vh * 0.7;
     const becoming = stuck && !this.state.pSticky;
     if (!!this.state.pSticky === stuck) {
       this.blurPCardsUnderSticky();

@@ -1467,6 +1467,7 @@ button,input,textarea{font-family:inherit}
                 </div>
               </sc-if>
               <div style="display: grid; grid-template-columns: {{ ZP.formsGrid }}; gap: 16px; align-items: start">
+                <div style="display: flex; flex-direction: column; gap: 12px; min-width: 0">
                 <section style="display: flex; flex-direction: column; gap: 14px; min-width: 0; padding: 16px; border-radius: 18px; background: #FFFDF9; border: 1px solid #E3D9C9">
                   <span style="font-family: Fraunces, Georgia, serif; font-size: 26px; line-height: 1.15; color: #1E1A17">{{ Z.title }}</span>
                   <div style="display: flex; gap: 8px; flex-wrap: wrap">
@@ -1529,6 +1530,18 @@ button,input,textarea{font-family:inherit}
                     </span>
                   </div>
                 </section>
+                <sc-if value="{{ ZP.hasRecert }}" hint-placeholder-val="{{ false }}">
+                  <div style="display: flex; flex-direction: column; gap: 10px; padding: 14px 16px; border-radius: 18px; background: {{ ZP.recertPanelBg }}; border: 1px solid {{ ZP.recertPanelBd }}">
+                    <span class="recert-row" style="background: {{ ZP.recertBg }}; color: {{ ZP.recertFg }}">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 9v4M12 17h.01M10.3 4.3L2.8 17.2A2 2 0 004.5 20h15a2 2 0 001.7-2.8L13.7 4.3a2 2 0 00-3.4 0z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                      {{ ZP.recertLabel }}
+                    </span>
+                    <span style="font-size: 15px; font-weight: 700; color: {{ ZP.recertFg }}">Document resubmission needed</span>
+                    <span style="font-size: 14px; color: #3B332D; line-height: 1.45">{{ ZP.recertWhat }}</span>
+                    <span style="font-size: 13px; color: #5E5249; line-height: 1.4">Due {{ ZP.recertDueLabel }} · use Forms or Documents on the right to resubmit.</span>
+                  </div>
+                </sc-if>
+                </div>
                 <sc-if value="{{ ZP.hasSidePane }}" hint-placeholder-val="{{ false }}">
                   <section style="display: flex; flex-direction: column; gap: 12px; min-width: 0; padding: 16px; border-radius: 18px; background: #FFFDF9; border: 1px solid #E3D9C9">
                     <sc-if value="{{ ZP.hasSideTabs }}" hint-placeholder-val="{{ false }}">
@@ -3119,11 +3132,11 @@ class Component extends DCLogic {
         { text: 'Member submitted a copy of their tribal ID for ride eligibility.', doc: 'Tribal ID photo.jpg', date: '04/01/2026', src: 'assets/lookout_day.jpg' }
       ] }),
       mk('dp', 'Down Payment Assistance', 'Housing', 'Available', 'Help with a down payment on a first home', 'Help with a down payment on a first home, for households under the income limit.', { ...housC, tag: 'Homeownership', dates: '01/01/2026 - 12/31/2026', enrollment: '01/01/2026 - 03/31/2026', appDesc: 'Upload income verification and a purchase contract draft with your application.', forms: [{ name: 'Down payment application', status: 'Not submitted yet' }], docs: [{ name: 'Travis King Pre-approval letter.pdf', uploaded: '02/10/2026' }], q: 'Tell us about the home you’re looking for.' }),
-      mk('rent', 'Rental Assistance', 'Housing', 'Available', 'Short-term rental payment help', 'Temporary help with rent for households facing eviction or a sudden loss of income.', { ...housC, tag: 'Rental', dates: '01/01/2026 - 12/31/2026', enrollment: 'Open year-round', appDesc: 'Submit a lease agreement and proof of hardship with your request.', forms: [{ name: 'Rental assistance application', status: 'Not submitted yet' }, { name: 'Hardship statement', status: 'Not submitted yet' }], docs: [{ name: 'Travis King Lease agreement.pdf', uploaded: '08/12/2025' }, { name: 'Travis King Proof of income.pdf', uploaded: '08/12/2025' }, { name: 'Travis King Eviction notice.pdf', uploaded: '08/14/2025' }], badges: ['Recertifications'], recertDue: '01/10/2027', q: 'What month of rent do you need help with?' }),
+      mk('rent', 'Rental Assistance', 'Housing', 'Available', 'Short-term rental payment help', 'Temporary help with rent for households facing eviction or a sudden loss of income.', { ...housC, tag: 'Rental', dates: '01/01/2026 - 12/31/2026', enrollment: 'Open year-round', appDesc: 'Submit a lease agreement and proof of hardship with your request.', forms: [{ name: 'Rental assistance application', status: 'Not submitted yet' }, { name: 'Hardship statement', status: 'Not submitted yet' }], docs: [{ name: 'Travis King Lease agreement.pdf', uploaded: '08/12/2025' }, { name: 'Travis King Proof of income.pdf', uploaded: '08/12/2025' }, { name: 'Travis King Eviction notice.pdf', uploaded: '08/14/2025' }], badges: ['Recertifications'], recertDue: '01/10/2027', recertWhat: 'Resubmit a current lease agreement and updated proof of income or hardship.', q: 'What month of rent do you need help with?' }),
       mk('repair', 'Home Repair Grant', 'Housing', 'Available', 'Safety and accessibility repairs', 'Grants for essential home repairs that keep a member’s home safe and livable.', { ...housC, tag: 'Repairs', dates: '01/01/2026 - 12/31/2026', forms: [{ name: 'Home repair request', status: 'Not submitted yet' }], docs: [], badges: ['Tribal housing'], q: 'What repair is needed?' }),
       mk('weather', 'Weatherization', 'Housing', 'Available', 'Insulation and energy upgrades', 'Home weatherization to lower energy bills and improve comfort.', { ...housC, tag: 'Energy', dates: '01/01/2026 - 12/31/2026', forms: [{ name: 'Weatherization intake', status: 'Not submitted yet' }], docs: [], q: '' }),
       mk('wait', 'Housing Waitlist', 'Housing', 'Active', 'Apply for tribal housing units', 'Join the waitlist for tribal rental housing as units become available.', { ...housC, tag: 'Waitlist', dates: '01/01/2026 - 12/31/2026', forms: [{ name: 'Waitlist application', status: 'Not submitted yet' }], docs: [{ name: 'Travis King Household roster.pdf', uploaded: '01/20/2026' }], badges: ['Tribal housing'], q: 'How many people will live in the home?' }),
-      mk('trans', 'Transient Stay Support', 'Housing', 'Available', 'Short emergency lodging', 'Short-term lodging support while longer-term housing is arranged.', { ...housC, tag: 'Emergency', dates: '01/01/2026 - 12/31/2026', forms: [{ name: 'Transient stay request', status: 'Not submitted yet' }], docs: [], badges: ['Recertifications'], recertDue: '12/05/2026', q: 'How many nights do you need?' }),
+      mk('trans', 'Transient Stay Support', 'Housing', 'Available', 'Short emergency lodging', 'Short-term lodging support while longer-term housing is arranged.', { ...housC, tag: 'Emergency', dates: '01/01/2026 - 12/31/2026', forms: [{ name: 'Transient stay request', status: 'Not submitted yet' }], docs: [], badges: ['Recertifications'], recertDue: '12/05/2026', recertWhat: 'Resubmit your transient stay request with updated night counts and current lodging details.', q: 'How many nights do you need?' }),
       mk('fish', 'Fishing', 'Hunting & Fishing', 'Available', 'Annual fishing tags for enrolled members', 'Apply for tribal fishing tags for the current season. Choose species and how you want to receive tags.', {
         contact: 'Natural Resources · (541) 555-0140', durationYear: '2025', appStatus: 'Not submitted yet', formKind: 'fishing',
         dates: '01/01/2025 - 12/31/2025', forms: [{ name: 'Form: Fishing', status: 'Not submitted yet' }], q: ''
@@ -3285,16 +3298,16 @@ class Component extends DCLogic {
     const fmtShortDue = (d) => d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
     const recertMeta = (p) => {
       const hasFlag = (p.badges || []).indexOf('Recertifications') >= 0 || !!p.recertDue;
-      if (!hasFlag) return { hasRecert: false, recertCls: '', recertAccent: 'transparent', recertLabel: '', recertBg: '#F8E4D4', recertFg: '#8A4A12', recertLevel: '', recertDays: null, recertDueLabel: '' };
+      if (!hasFlag) return { hasRecert: false, recertCls: '', recertAccent: 'transparent', recertLabel: '', recertBg: '#F8E4D4', recertFg: '#8A4A12', recertLevel: '', recertDays: null, recertDueLabel: '', recertWhat: '', recertPanelBg: '#F8E8E6', recertPanelBd: '#F0C9C5' };
       const due = parseMDY(p.recertDue) || (() => { const t = new Date(); t.setHours(0, 0, 0, 0); t.setDate(t.getDate() + 20); return t; })();
       const today = new Date(); today.setHours(0, 0, 0, 0);
       const days = Math.round((due.getTime() - today.getTime()) / 86400000);
       const dueLabel = fmtShortDue(due);
-      let level = 'warn', accent = '#C9893A', bg = '#F8E4D4', fg = '#8A4A12', when = days + ' days';
-      if (days < 0) { level = 'overdue'; accent = '#7A1F2B'; bg = '#F5E0DC'; fg = '#8A2E2E'; when = 'overdue'; }
-      else if (days <= 14) { level = 'urgent'; accent = '#C47A6A'; bg = '#F8E8E6'; fg = '#9B2C2C'; when = days === 0 ? 'today' : (days === 1 ? '1 day' : (days + ' days')); }
-      else if (days <= 30) { level = 'warn'; accent = '#C9893A'; bg = '#F8E4D4'; fg = '#8A4A12'; when = days + ' days'; }
-      else { level = 'soon'; accent = '#B8925A'; bg = '#F8E4D4'; fg = '#8A4A12'; when = days + ' days'; }
+      let level = 'warn', accent = '#C9893A', bg = '#F8E4D4', fg = '#8A4A12', when = days + ' days', panelBg = '#FBF3E8', panelBd = '#E8D4B8';
+      if (days < 0) { level = 'overdue'; accent = '#7A1F2B'; bg = '#F5E0DC'; fg = '#8A2E2E'; when = 'overdue'; panelBg = '#F8E8E6'; panelBd = '#F0C9C5'; }
+      else if (days <= 14) { level = 'urgent'; accent = '#C47A6A'; bg = '#F8E8E6'; fg = '#9B2C2C'; when = days === 0 ? 'today' : (days === 1 ? '1 day' : (days + ' days')); panelBg = '#F8E8E6'; panelBd = '#F0C9C5'; }
+      else if (days <= 30) { level = 'warn'; accent = '#C9893A'; bg = '#F8E4D4'; fg = '#8A4A12'; when = days + ' days'; panelBg = '#FBF3E8'; panelBd = '#E8D4B8'; }
+      else { level = 'soon'; accent = '#B8925A'; bg = '#F8E4D4'; fg = '#8A4A12'; when = days + ' days'; panelBg = '#FBF3E8'; panelBd = '#E8D4B8'; }
       return {
         hasRecert: true,
         recertCls: 'has-recert',
@@ -3304,7 +3317,10 @@ class Component extends DCLogic {
         recertFg: fg,
         recertLevel: level,
         recertDays: days,
-        recertDueLabel: dueLabel
+        recertDueLabel: dueLabel,
+        recertWhat: p.recertWhat || 'Resubmit the required documents for this program.',
+        recertPanelBg: panelBg,
+        recertPanelBd: panelBd
       };
     };
     const withExtraBadges = (p) => {
@@ -3625,8 +3641,10 @@ class Component extends DCLogic {
       const guestN = guestsMap[zp.id];
       const hasAppliedMark = isVetEvent && zps === 'Applied';
       const guestMark = hasAppliedMark ? ('+' + (guestN != null ? guestN : 0)) : '';
+      const rm = recertMeta(zp);
       return {
         isHunt: zp.dept === 'Hunting & Fishing', isVet, isVetEvent, isVetService, isFormLayout, isEduCulture: isFormLayout, isSocial, isOtherProg: !isFormLayout && !isSocial && !isVetEvent,
+        ...rm,
         hasOfferStrips: offerStrips.length > 0, offerStrips,
         desc: zp.desc || '', hasDesc, contact: zp.contact,
         hasTag: !!zp.tag, tag: zp.tag || '', hasDates: !!zp.dates, dates: zp.dates || '',
